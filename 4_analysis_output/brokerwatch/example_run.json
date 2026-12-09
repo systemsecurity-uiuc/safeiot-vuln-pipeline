@@ -1,0 +1,29 @@
+{
+  "tool": "brokerwatch",
+  "target_examples": [
+    {
+      "broker": "mosquitto 2.0.11, allow_anonymous true",
+      "check": "anonymous-access",
+      "result": "FAIL",
+      "evidence": "CONNACK code 0 (accepted), raw 20020000"
+    },
+    {
+      "broker": "mosquitto 2.0.12, allow_anonymous false + password_file",
+      "check": "anonymous-access",
+      "result": "PASS",
+      "evidence": "CONNACK code 5 (rejected)"
+    },
+    {
+      "broker": "mosquitto 2.0.11, password_file with admin:admin",
+      "check": "default-credentials",
+      "result": "FAIL",
+      "evidence": "Accepted admin:admin (CONNACK code 0, raw 20020000)"
+    },
+    {
+      "broker": "mosquitto 2.0.12, password_file with a strong unique password",
+      "check": "default-credentials",
+      "result": "PASS",
+      "evidence": "All 6 common default credential pairs rejected"
+    }
+  ]
+}
