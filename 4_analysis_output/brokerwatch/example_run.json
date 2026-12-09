@@ -1,0 +1,17 @@
+{
+  "tool": "brokerwatch",
+  "target_examples": [
+    {
+      "broker": "mosquitto 2.0.11, allow_anonymous true",
+      "check": "anonymous-access",
+      "result": "FAIL",
+      "evidence": "CONNACK code 0 (accepted), raw 20020000"
+    },
+    {
+      "broker": "mosquitto 2.0.12, allow_anonymous false + password_file",
+      "check": "anonymous-access",
+      "result": "PASS",
+      "evidence": "CONNACK code 5 (rejected)"
+    }
+  ]
+}
